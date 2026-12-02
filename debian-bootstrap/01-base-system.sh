@@ -23,7 +23,7 @@ UUID=$(blkid -o value -s UUID $DEVICE)
 /usr/bin/echo "127.0.0.1 localhost $LABEL" > $MNT/etc/hosts
 
 /usr/sbin/chroot $MNT apt update
-/usr/sbin/chroot $MNT apt install -y linux-image-amd64 initramfs-tools sudo locales network-manager \
+/usr/sbin/chroot $MNT apt install -y linux-image-amd64 initramfs-tools sudo locales network-manager iw \
     pciutils usbutils automake autoconf gcc make cmake git meson curl vim efibootmgr rfkill \
     firmware-linux firmware-iwlwifi firmware-realtek keyboard-configuration console-setup
 
