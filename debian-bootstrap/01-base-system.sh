@@ -20,6 +20,7 @@ UUID=$(blkid -o value -s UUID $DEVICE)
 
 /usr/bin/cp /etc/resolv.conf $MNT/etc/resolv.conf
 /usr/bin/echo $LABEL > $MNT/etc/hostname
+/usr/bin/echo "127.0.0.1 localhost $LABEL" > $MNT/etc/hosts
 
 /usr/sbin/chroot $MNT apt update
 /usr/sbin/chroot $MNT apt install -y linux-image-amd64 initramfs-tools sudo locales network-manager
