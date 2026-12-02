@@ -23,20 +23,28 @@ UUID=$(blkid -o value -s UUID $DEVICE)
 /usr/bin/echo "127.0.0.1 localhost $LABEL" > $MNT/etc/hosts
 
 /usr/sbin/chroot $MNT apt update
-/usr/sbin/chroot $MNT apt install -y linux-image-amd64 initramfs-tools sudo locales network-manager
-/usr/sbin/chroot $MNT apt install -y automake autoconf gcc make cmake git meson curl vim
-/usr/sbin/chroot $MNT apt install -y keyboard-configuration console-setup
+/usr/sbin/chroot $MNT apt install -y linux-image-amd64 initramfs-tools sudo locales network-manager \
+    pciutils usbutils automake autoconf gcc make cmake git meson curl vim efibootmgr rfkill \
+    firmware-linux firmware-iwlwifi firmware-realtek keyboard-configuration console-setup
+
+/usr/sbin/chroot $MNT systemctl enable console-setup.service keyboard-setup.service NetworkManager.service
 
 /usr/bin/echo "root:root" | /usr/sbin/chroot $MNT chpasswd
-
 /usr/bin/echo "UUID=$UUID /  ext4  errors=remount-ro  0  1" > $MNT/etc/fstab
+
 /usr/bin/sed -i 's/^# *fr_FR.UTF-8 UTF-8/fr_FR.UTF-8 UTF-8/' $MNT/etc/locale.gen
 /usr/sbin/chroot $MNT locale-gen
 /usr/sbin/chroot $MNT update-locale LANG=fr_FR.UTF-8
 /usr/bin/sed -i 's/^XKBLAYOUT=.*/XKBLAYOUT="fr"/' $MNT/etc/default/keyboard
 
-/usr/sbin/chroot $MNT systemctl enable console-setup.service keyboard-setup.service NetworkManager.service
-
 for p in {proc,sys,dev/pts,dev,run} ; do /usr/bin/umount $MNT/$p; done
 
+/usr/bin/umount $MNT
 echo "done."
+
+## manual steps after completion :
+# useradd -m -s /bin/bash -G sudo bob
+# passwd bob
+# echo "bob ALL=(ALL:ALL) ALL" > /etc/sudoers.d/bob
+# chmod 440 /etc/sudoers.d/bob
+# visudo -c
