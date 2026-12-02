@@ -1,4 +1,5 @@
 #!/bin/bash
+## must be run as sudo or root
 
 export RELEASE=trixie
 export LABEL=debianbtsp
@@ -42,7 +43,11 @@ for p in {proc,sys,dev/pts,dev,run} ; do /usr/bin/umount $MNT/$p; done
 /usr/bin/umount $MNT
 echo "done."
 
-## manual steps after completion :
+### manual steps after completion :
+## connect to wifi 
+# $ nmcli device wifi connect "SSID" password "XXXX"
+#
+## add a user with sudo access :
 # useradd -m -s /bin/bash -G sudo bob
 # passwd bob
 # echo "bob ALL=(ALL:ALL) ALL" > /etc/sudoers.d/bob
